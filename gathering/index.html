@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Watering the Seed | Bioregion0</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Fraunces:opsz,wght@9..144,340&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:88px 20px 40px;color:#fff;background:#0B1F17;font:400 17px/1.6 Manrope,system-ui,sans-serif}
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.bg+i{position:fixed;inset:0;z-index:-1;background:linear-gradient(#0B1F1799,#0B1F17c7)}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(20px,3.4vw,48px)}header a{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600;text-decoration:none}header svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.1}
+.lang{display:flex;padding:3px;border:1.5px solid #ffffffb3;border-radius:99px}.lang button{min-width:40px;min-height:36px;border:0;border-radius:99px;background:none;color:#fff;font:600 13px/1 Manrope,sans-serif;cursor:pointer}.lang [aria-pressed=true]{background:#fff;color:#17251F}
+main{width:min(500px,100%);text-align:center}h1{margin:0;font:340 clamp(38px,7vw,60px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.02em}p{margin:14px 0 0;text-wrap:balance}form{margin-top:30px;display:grid;gap:12px;text-align:left}label{font-weight:600;font-size:15.5px}
+input{width:100%;min-height:54px;padding:0 18px;border:0;border-radius:14px;background:#FFFDF8;color:#17251F;font:500 18px Manrope,sans-serif}.go{min-height:54px;border:0;border-radius:99px;background:linear-gradient(#F2D272,#E3B743);color:#17251F;font:600 17px Manrope,sans-serif;cursor:pointer}.go:disabled{opacity:.65;cursor:default}
+:is(input,button,a):focus-visible{outline:3px solid #F2D272;outline-offset:3px}[role=status]{min-height:1.6em;margin:2px 0 0;text-align:center;font-weight:500}small{display:block;margin-top:18px;font-size:14.5px;line-height:1.55;color:#ffffffd9}small a{color:inherit;text-underline-offset:3px}
+</style></head><body>
+<img class="bg" src="/img/im-tree.jpg" alt=""><i></i>
+<header><a href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="5"/><circle cx="20" cy="20" r="7.8"/><circle cx="20" cy="20" r="10.6"/><circle cx="20" cy="20" r="13.4"/><circle cx="20" cy="20" r="16.2"/><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="2.4" fill="#fff" stroke="none"/></svg>Bioregion0</a><div class="lang" role="group" aria-label="Language, idioma"><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="es" lang="es" aria-label="Español">ES</button></div></header>
+<main><h1 data-t="h"></h1><p data-t="p"></p>
+<form novalidate><label for="c" data-t="l"></label><input id="c" name="code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" aria-describedby="st"><button class="go" data-t="b"></button><p id="st" role="status"></p></form>
+<small><span data-t="n"></span><br><a href="/#immersions" data-t="a"></a></small></main>
+<script>
+/* This page is only the door. The gathering itself lives in a private place and never belongs in this repository. */
+(()=>{const ENDPOINT='https://script.google.com/macros/s/AKfycbyjgvs-lLgGxWU2AZwLJ-zVQxPIFNw8Qv7RT_SCU4yIIlQghinxJWm-hq1Mbend9XvR/exec';
+const T={en:{h:'Watering the Seed',p:'This page is shared by invitation.',l:'Your code',b:'Open the page',n:'Each code is personal. We note when it is used.',a:'No code yet? Write to us',wait:'Opening…',code:'That code does not open the page. Please check it and try again.',busy:'The door is resting. Please try again in 10 minutes.',net:'The page could not be reached. Please try again.',empty:'Please enter your code.',soon:'This page opens soon.',old:'Please update your browser to open this page.'},
+es:{h:'Regar la Semilla',p:'Esta página se comparte por invitación.',l:'Su código',b:'Abrir la página',n:'Cada código es personal. Registramos cuándo se usa.',a:'¿Aún no tiene código? Escríbanos',wait:'Abriendo…',code:'Ese código no abre la página. Revíselo e inténtelo de nuevo.',busy:'La puerta está descansando. Inténtelo de nuevo en 10 minutos.',net:'No se pudo abrir la página. Inténtelo de nuevo.',empty:'Escriba su código.',soon:'Esta página se abrirá pronto.',old:'Actualice su navegador para abrir esta página.'}};
+const $=s=>document.querySelector(s),st=$('#st'),inp=$('#c'),go=$('.go'),store=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
+let lang='en',msg='';try{lang=localStorage.getItem('snsm-lang')=='es'?'es':'en'}catch{}
+const draw=()=>{document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));st.textContent=msg?T[lang][msg]:''},say=k=>{msg=k;draw()};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('snsm-lang',lang)}catch{}draw()});
+const open=async code=>{if(!ENDPOINT)return say('soon');if(!code.trim()){say('empty');return inp.focus()}if(!self.DecompressionStream)return say('old');go.disabled=true;say('wait');
+const ask=async part=>{const c=new AbortController,t=setTimeout(()=>c.abort(),60000);try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({code,part}),credentials:'omit',signal:c.signal});return await r.json()}finally{clearTimeout(t)}};
+try{const r=await ask(0);if(!r.ok){store('b0-gate',null);say(r.error=='code'?'code':r.error=='busy'?'busy':'net');go.disabled=false;inp.focus();return}
+const b=atob(r.data),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);const d=JSON.parse(await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+store('b0-gate',code);window.__gate={parts:r.parts,ask,map:URL.createObjectURL(new Blob([d.map],{type:'application/json'}))};document.open();document.write(d.html);document.close()}catch(e){say('net');go.disabled=false}};
+$('form').onsubmit=e=>{e.preventDefault();open(inp.value)};draw();
+let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(h)history.replaceState(null,'',location.pathname);
+/* a link can carry its code after the # sign; the same tab stays open after a reload */
+if(/^[\w-]{8,80}$/.test(h)&&/\d/.test(h)){inp.value=h;open(h)}else if(store('b0-gate')&&ENDPOINT)open(store('b0-gate'))})();
+</script></body></html>

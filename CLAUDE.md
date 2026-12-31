@@ -23,6 +23,7 @@ If you are not sure whether something is safe to share, leave it out and ask the
 ## Good to know
 - The site is one page, `index.html`, with photos in `img/` and map files in `map/`.
 - It is in English and Spanish. The Spanish is looked up by the exact English words, in the list near the top of the scripts, so change both together.
+- `gathering/index.html` is only the door to the private gathering page. The page itself lives in a private Google Sheet and never belongs here. It borrows the `map/relief-*` images, `img/im-tree.jpg` and `img/icon.svg`, so keep those.
 - Any link with `data-s="Topic"` opens the contact form with that topic.
 - Leave `CNAME` and `.nojekyll` as they are. They keep the domain and the site working.
 - After a change, check the page in both languages, on a phone and a computer.
